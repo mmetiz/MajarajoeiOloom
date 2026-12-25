@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c9ee8"><title>ماجراجویی علوم ششم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#243052;--purple:#7659bd;--pink:#ff8eae;--blue:#77b8e9;--glass:rgba(255,255,255,.78)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--ink);background:linear-gradient(145deg,#b9e8f4,#d8d1ff 52%,#ffe1e9);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.5}
+body:before{width:260px;height:260px;background:#fff;top:7%;left:-90px}body:after{width:210px;height:210px;background:#ffe69a;bottom:2%;right:-75px}
+.wrap{width:min(720px,94%);margin:0 auto;padding:18px 0 24px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.logo{font-weight:900;font-size:clamp(17px,4vw,23px);color:#4d478d;text-shadow:0 2px #fff}
+.pill{background:var(--glass);border:1px solid #ffffffb8;border-radius:99px;padding:7px 13px;font-weight:800;font-size:13px;box-shadow:0 5px 16px #56649a18}
+.panel{background:var(--glass);border:1px solid #ffffffd9;border-radius:28px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 45px #59639b24, inset 0 1px 0 #fff;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+h1,h2,p{margin-top:0}h1{font-size:clamp(25px,6vw,36px);line-height:1.5;color:#51438d}h2{font-size:clamp(19px,4.7vw,25px);line-height:1.8}
+p{line-height:2}.center{text-align:center}.mascot{font-size:76px;filter:drop-shadow(0 8px 5px #5c5b8b22);margin:3px}
+input{width:100%;border:2px solid #d5c9fa;background:#ffffffc9;border-radius:16px;padding:15px;font:700 17px 'Vazirmatn';outline:none;color:var(--ink);margin:8px 0 15px}
+input:focus{border-color:#8b70d3;box-shadow:0 0 0 4px #a28ce833}
+button{font-family:inherit;border:0;border-radius:16px;padding:13px 18px;font-size:16px;font-weight:800;cursor:pointer;transition:.18s;touch-action:manipulation}
+button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:not-allowed}
+.primary{color:white;background:linear-gradient(135deg,#8970d6,#5d91d7);box-shadow:0 8px 18px #6f6ac044;width:100%}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:17px 0}
+.option{background:#ffffffd9;border:2px solid #e4def8;color:#354064;min-height:64px;display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.6}
+.option .emo{font-size:27px}.option.correct{border-color:#50bd8c;background:#e4fff0}.option.wrong{border-color:#ff8299;background:#fff0f3}
+.art{height:170px;border-radius:22px;background:linear-gradient(135deg,#e4f6ff,#f4eaff);display:flex;align-items:center;justify-content:center;margin:8px 0 16px;overflow:hidden}
+.art svg{width:100%;height:100%;max-width:330px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#6b6d92}
+.track{height:10px;background:#ffffffa8;border-radius:99px;overflow:hidden;margin:10px 0 18px}.fill{height:100%;width:0;background:linear-gradient(90deg,#ff9db7,#8b7ce0);border-radius:99px;transition:width .3s}
+.feedback{border-radius:17px;padding:12px 14px;margin:12px 0;font-weight:800;line-height:1.9;display:none}.feedback.show{display:block}.good{background:#e2fff0;color:#24784f}.bad{background:#fff0f2;color:#a64259}
+.sticker{font-size:34px;vertical-align:middle;margin-left:8px}
+footer{text-align:center;margin-top:auto;padding:17px 0 4px;font-weight:900;color:#4d478d;text-shadow:0 1px #fff;font-size:16px}
+.small{font-size:13px;color:#686b8e;line-height:2}.hide{display:none!important}.result-score{font-size:52px;font-weight:900;color:#6a58b5}
+.result-emoji{font-size:80px}.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
+@media(max-width:430px){.options{grid-template-columns:1fr}.art{height:150px}.panel{border-radius:23px}.pill{font-size:11px;padding:6px 9px}}
+</style></head>
+<body><main class="wrap">
+<header><div class="logo">🌈 ماجراجویی در دنیای علوم</div><div class="pill">پایه ششم ⭐</div></header>
+<section id="welcome" class="panel center">
+<div class="mascot">🦉🌱</div><h1>سلام دانشمند کوچولو!</h1>
+<p>آماده‌ای با هم بازی کنیم و چیزهای تازه یاد بگیریم؟<br>به هر پرسش پاسخ بده و ستاره جمع کن.</p>
+<label for="student" style="font-weight:800">نام دانش‌آموز</label><input id="student" maxlength="30" placeholder="نامت را اینجا بنویس..." autocomplete="name">
+<button class="primary" onclick="startGame()">🚀 شروع ماجراجویی</button>
+<p class="small">موضوع بازی: روش‌های تکثیر گیاهان، تغییر حالت مواد، ورزش و نگهداری مواد غذایی</p>
+</section>
+<section id="game" class="panel hide">
+<div class="meta"><span id="greet">آفرین!</span><span id="counter">پرسش ۱ از ۱۰</span></div>
+<div class="track"><div class="fill" id="progress"></div></div>
+<div class="art" id="art"></div>
+<h2 id="question"></h2>
+<div class="options" id="options"></div>
+<div id="feedback" class="feedback" aria-live="polite"></div>
+<button id="next" class="primary hide" onclick="nextQuestion()">پرسش بعدی ➜</button>
+</section>
+<section id="result" class="panel center hide">
+<div class="result-emoji" id="resultEmoji">🏆</div><h1 id="resultTitle">آفرین!</h1>
+<p id="resultText"></p><div class="result-score"><span id="score">۰</span><small style="font-size:22px"> از ۱۰</small></div>
+<p id="advice"></p><button class="primary" onclick="restart()">🔁 بازی دوباره</button>
+</section>
+<footer>آموزگار: فاطمه دلیری</footer>
+</main>
+<script>
+const svg={
+plant:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><path d="M0 148 Q80 130 160 148T320 145V180H0" fill="#9bd89c"/><path d="M155 145V45" stroke="#438d58" stroke-width="8" stroke-linecap="round"/><path d="M155 94Q92 32 75 78Q90 119 155 105M158 75Q205 10 242 48Q226 91 158 85" fill="#69bd79" stroke="#438d58" stroke-width="3"/><path d="M110 148h90l-12 30h-66z" fill="#d58c64"/><path d="M151 146v-37" stroke="#438d58" stroke-width="5"/><path d="M151 122q-28-30-38-8q10 22 38 17" fill="#69bd79"/></svg>`,
+ice:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><path d="M0 145Q70 130 140 145T320 140V180H0" fill="#c6e8fa"/><path d="M78 120h164l-18 25H96z" fill="#83b9d8"/><path d="M105 115l18-49 37 10 15 39zM174 115l14-42 38 9 10 33z" fill="#b9edff" stroke="#6bb4da" stroke-width="4"/><path d="M160 35v-18m-9 9h18M52 56l-10-10m20 0L42 66" stroke="#70bce3" stroke-width="4" stroke-linecap="round"/><path d="M130 94l15-16 12 16" fill="none" stroke="white" stroke-width="4"/></svg>`,
+walk:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><circle cx="260" cy="35" r="20" fill="#ffd66e"/><path d="M0 145Q80 125 160 145T320 140V180H0" fill="#9bd89c"/><path d="M45 145l25-60 25 60M230 145l20-70 25 70" fill="#65ae78"/><circle cx="145" cy="45" r="15" fill="#f3bd8f"/><path d="M145 62v44m0-26l-24 18m24-18l24 8m-24 18l-22 35m22-35l25 29" stroke="#626bb3" stroke-width="9" stroke-linecap="round"/><path d="M120 144h55" stroke="#6e9d63" stroke-width="5"/></svg>`,
+food:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><path d="M0 145Q80 130 160 145T320 140V180H0" fill="#f4d8a5"/><rect x="82" y="62" width="72" height="80" rx="12" fill="#e7b85e" stroke="#ad813c" stroke-width="4"/><rect x="91" y="76" width="54" height="40" rx="7" fill="#fff1c8"/><path d="M105 96q15-24 29 0q-13 21-29 0" fill="#e88762"/><rect x="190" y="75" width="56" height="65" rx="8" fill="#83c7dc"/><path d="M198 93h40v29h-40z" fill="#fff"/><path d="M208 109q10-16 20 0q-10 14-20 0" fill="#6ba6c8"/><path d="M200 70h36" stroke="#6e8b9b" stroke-width="7" stroke-linecap="round"/></svg>`,
+sport:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="25" width="270" height="120" rx="12" fill="#a5d9f3"/><path d="M160 25v120M25 85h270" stroke="white" stroke-width="3" stroke-dasharray="6 5"/><circle cx="160" cy="85" r="22" fill="#fff" stroke="#e6a84b" stroke-width="4"/><path d="M160 63l12 15-7 19h-18l-7-19z" fill="#e9a94f"/><path d="M25 145h270" stroke="#58a36b" stroke-width="8"/></svg>`,
+rose:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><path d="M160 145V55" stroke="#438d58" stroke-width="8"/><path d="M160 115q-60-45-72-4q30 35 72 14M160 95q45-48 73-12q-23 34-73 23" fill="#68b979"/><path d="M160 63c-38-2-34-39-8-35 2-23 40-20 38 5 27 9 15 42-9 37 0 20-30 20-31-7" fill="#fa7191" stroke="#d84f79" stroke-width="3"/><path d="M100 147h120" stroke="#8cbb78" stroke-width="8" stroke-linecap="round"/></svg>`,
+}
+const questions=[
+{q:"برای زیاد کردن یک بوته گل رز، کدام روش مناسب است؟",art:"rose",opts:[["🌱","قلمه زدن"],["🌰","کاشتن دانه"],["💤","خواباندن"],["🍃","جدا کردن گلبرگ"]],a:0,why:"آفرین! گل رز را می‌توان با قلمه زدن تکثیر کرد."},
+{q:"در روش قلمه زدن چه کاری انجام می‌دهیم؟",art:"plant",opts:[["✂️","شاخه‌ای کوچک می‌بُریم و در خاک می‌کاریم"],["💧","برگ را در آب می‌جوشانیم"],["☀️","گیاه را زیر آفتاب می‌گذاریم"],["🪨","ریشه را از خاک بیرون می‌آوریم"]],a:0,why:"در قلمه زدن، بخشی از شاخه را جدا می‌کنیم و در خاک قرار می‌دهیم."},
+{q:"وقتی آب به اندازهٔ کافی سرد شود، به چه حالتی تبدیل می‌شود؟",art:"ice",opts:[["🧊","جامد (یخ)"],["☁️","گاز"],["💦","همیشه مایع می‌ماند"],["🔥","آتش"]],a:0,why:"در اثر سرد شدن کافی، آب یخ می‌زند و جامد می‌شود."},
+{q:"کدام تصویر یک نمونه از حالت جامد آب را نشان می‌دهد؟",art:"ice",opts:[["🧊","یخ"],["🥛","آب در لیوان"],["💨","بخار آب"],["🌧️","باران"]],a:0,why:"یخ، آب در حالت جامد است."},
+{q:"برای پیاده‌روی، کدام مکان انتخاب مناسب‌تری است؟",art:"walk",opts:[["🌳","پارک و فضای سبز"],["🚗","وسط خیابان شلوغ"],["🏭","کنار دود کارخانه"],["🛋️","روی مبل"]],a:0,why:"پارک و فضای سبز جای مناسبی برای پیاده‌روی و فعالیت بدنی است."},
+{q:"کدام مورد یک ورزش گروهی است؟",art:"sport",opts:[["🏐","والیبال"],["🚴","دوچرخه‌سواری"],["🏊","شنا"],["🏃","دویدن"]],a:0,why:"والیبال با همکاری چند بازیکن انجام می‌شود و ورزش گروهی است."},
+{q:"کدام روش برای نگهداری طولانی‌مدت ماهی به کار می‌رود؟",art:"food",opts:[["🥫","کنسرو کردن"],["🌞","گذاشتن در آفتاب بدون پوشش"],["🧺","رها کردن در هوای گرم"],["💧","خیس نگه داشتن"]],a:0,why:"کنسرو کردن یکی از روش‌های نگهداری مواد غذایی مانند ماهی است."},
+{q:"کدام تصویر خوراکیِ کنسروشده را نشان می‌دهد؟",art:"food",opts:[["🥫","قوطی کنسرو"],["🍎","سیب تازه"],["🥬","سبزی تازه"],["🍞","نان"]],a:0,why:"مواد غذایی در قوطی دربسته و با روش کنسرو کردن نگهداری می‌شوند."},
+{q:"برای نگهداری میوه‌ها می‌توان از کدام روش استفاده کرد؟",art:"food",opts:[["🍇","خشک کردن"],["🧼","شستن و رها کردن در گرما"],["🎨","رنگ کردن"],["📦","گذاشتن در جعبهٔ باز و مرطوب"]],a:0,why:"با خشک کردن میوه، آب آن کم می‌شود و می‌توان آن را مدت بیشتری نگه داشت."},
+{q:"اگر شکل، رنگ، بو و مزهٔ مادهٔ غذایی تغییر نکرده باشد، آن ماده معمولاً چه نامیده می‌شود؟",art:"food",opts:[["😊","سالم"],["🤢","فاسد"],["🔥","سوخته"],["🧊","یخ‌زده"]],a:0,why:"تغییر نکردن ظاهر، رنگ، بو و مزه نشانه‌ای از سالم ماندن مادهٔ غذایی است."}
+];
+let index=0,score=0,name="";
+const $=id=>document.getElementById(id);
+function sound(ok){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.value=ok?660:220;g.gain.setValueAtTime(.001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.03);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+(ok?.32:.42));o.start();o.stop(c.currentTime+(ok?.34:.44));}catch(e){}}
+function startGame(){name=$("student").value.trim();if(!name){$("student").focus();$("student").placeholder="اول اسمت را بنویس 😊";return}$("welcome").classList.add("hide");$("game").classList.remove("hide");$("greet").textContent="موفق باشی "+name+"! 🌟";showQuestion()}
+function showQuestion(){let q=questions[index];$("counter").textContent=`پرسش ${index+1} از ${questions.length}`;$("progress").style.width=(index/questions.length*100)+"%";$("question").textContent=q.q;$("art").innerHTML=svg[q.art];$("options").innerHTML="";$("feedback").className="feedback";$("feedback").innerHTML="";$("next").classList.add("hide");q.opts.forEach((op,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML=`<span class="emo">${op[0]}</span><span>${op[1]}</span>`;b.onclick=()=>answer(i,b);$("options").appendChild(b)})}
+function answer(choice,btn){let q=questions[index],buttons=[...$("options").children];buttons.forEach(b=>b.disabled=true);let ok=choice===q.a;if(ok){score++;btn.classList.add("correct");$("feedback").className="feedback show good";$("feedback").innerHTML='<span class="sticker">🌟🥳</span>آفرین! پاسخ درست است.<br>'+q.why;sound(true)}else{btn.classList.add("wrong");buttons[q.a].classList.add("correct");$("feedback").className="feedback show bad";$("feedback").innerHTML='<span class="sticker">🤗💛</span>اشکالی ندارد؛ با هم یاد می‌گیریم!<br>'+q.why;sound(false)}$("next").classList.remove("hide");$("next").textContent=index===questions.length-1?"دیدن نتیجه 🏆":"پرسش بعدی ➜"}
+function nextQuestion(){index++;if(index<questions.length)showQuestion();else finish()}
+function finish(){$("game").classList.add("hide");$("result").classList.remove("hide");$("progress").style.width="100%";$("score").textContent=score;$("resultEmoji").textContent=score>=9?"🏆":score>=6?"🥇":"🌱";$("resultTitle").textContent=score>=9?"دانشمند فوق‌العاده!":score>=6?"آفرین، تلاش خوبی بود!":"تو در مسیر یادگیری هستی!";$("resultText").textContent=name+" عزیز، بازی را به پایان رساندی."; $("advice").textContent=score>=9?"همه‌چیز را عالی یاد گرفتی؛ به خودت افتخار کن! 🌈":score>=6?"خیلی خوب پیش رفتی. با یک بار بازی دوباره، بهتر هم می‌شوی. 💪":"اشتباه کردن بخشی از یادگیری است. دوباره بازی کن و ستاره‌های بیشتری بگیر. 💖"}
+function restart(){index=0;score=0;$("result").classList.add("hide");$("game").classList.remove("hide");showQuestion()}
+</script></body></html>
